@@ -33,7 +33,7 @@ nav a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min
 .dusk{position:relative;overflow:hidden;background:#0A1B2E}.dusk>*{position:relative}.dusk>.bg{position:absolute;inset:0;background:url(img/dusk.jpg) 70% 60%/cover no-repeat}.dusk>.bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,20,38,.86) 0%,rgba(6,20,38,.6) 38%,rgba(6,20,38,0) 66%)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.bleed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .track{scrollbar-width:none}.track::-webkit-scrollbar{display:none}button:focus-visible,.track:focus-visible{outline:3px solid #1B5C88;outline-offset:4px}
-.slot{background:#0A1B2E url(img/hero.jpg) 84% 60%/cover no-repeat}
+.slot{background:url(img/ilan.webp) 42% 100%/auto 88% no-repeat,radial-gradient(circle at 60% 33%,rgba(154,212,247,.45),rgba(154,212,247,0) 58%),linear-gradient(165deg,#1B3A5C,#0A1B2E 70%)}
 .burger{display:none;position:relative;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:#9AD4F7;color:#0A1B2E;cursor:pointer}
 .burger i{position:absolute;left:17px;width:22px;height:2px;border-radius:2px;background:currentColor;top:23px}.burger i+i{top:31px;left:23px;width:16px}
 .x{display:block;background:#0A1B2E;color:#fff}.x i,.x i+i{left:17px;width:22px;top:27px;rotate:45deg;animation:cross .6s var(--e) backwards}.x i+i{rotate:-45deg}@keyframes cross{from{rotate:0deg}}
@@ -54,7 +54,7 @@ html:has(.pop[open]){overflow:hidden}.burger:focus-visible{outline:3px solid #ff
 .p8{background:#182842 url(img/ramot.jpg) 50% 50%/cover}
 .p9{background:#182842 url(img/hadar.jpg) 50% 50%/cover}
 .p10{background:#182842 url(img/paradise.jpg) 50% 50%/cover}
-@media(max-width:860px){.wide{display:none!important}.burger{display:block}.two,.three,.bleed{grid-template-columns:minmax(0,1fr)}.dusk>.bg::after{background:rgba(6,20,38,.7)}.scrim{background:rgba(8,22,39,.68)}.hero>.sky,.hero>.vid{object-position:62% 50%;background-position:62% 50%}}
+@media(max-width:860px){.slot{background-size:contain,auto,auto;background-position:50% 100%,60% 33%,0 0}.wide{display:none!important}.burger{display:block}.two,.three,.bleed{grid-template-columns:minmax(0,1fr)}.dusk>.bg::after{background:rgba(6,20,38,.7)}.scrim{background:rgba(8,22,39,.68)}.hero>.sky,.hero>.vid{object-position:62% 50%;background-position:62% 50%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>.vid{display:none}.hero>.sky,.h1,.h2,.h3,.sl,.leaf,.lead,.pop,.pop *,.pop::backdrop{animation:none!important}*{transition:none!important}}
 </style>
 
@@ -147,7 +147,7 @@ html:has(.pop[open]){overflow:hidden}.burger:focus-visible{outline:3px solid #ff
 </section>
 
 <section id="founder" class="bleed" style="background: #E3EEF7">
-<div class="slot" data-rv="sweep" style="width: 100%; height: 100%; min-height: 560px; overflow: hidden; border-radius: 0 clamp(180px, 26vw, 420px) clamp(180px, 26vw, 420px) 0; color: #FFFFFF; display: flex; align-items: flex-end; box-sizing: border-box"><span style="background: #0A1B2E; padding: 10px 24px 10px 20px; margin: 0 0 32px; border-radius: 0 999px 999px 0; font-size: 16px">Drop Ilan's portrait here</span></div>
+<div class="slot" data-rv="sweep" role="img" aria-label="Ilan Rosenthal, founder of DV Rose" style="width: 100%; height: 100%; min-height: 560px; overflow: hidden; border-radius: 0 clamp(180px, 26vw, 420px) clamp(180px, 26vw, 420px) 0; color: #FFFFFF; display: flex; align-items: flex-end; box-sizing: border-box"></div>
 <div style="align-self: center; padding: clamp(80px, 9vw, 136px) max(clamp(24px, 5.5vw, 80px), calc((100vw - 1290px) / 2)) clamp(80px, 9vw, 136px) clamp(24px, 6vw, 88px)">
 <p style="font-weight: 600; color: #1B5C88">Our Founder</p>
 <h2 data-rv="wipe" style="margin-top: 16px; font-size: clamp(42px, 5vw, 76px); line-height: 1; letter-spacing: -0.025em">Ilan Rosenthal</h2>
