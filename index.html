@@ -22,7 +22,7 @@ nav a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min
 .h1{animation:wipe 1.3s .25s var(--e) backwards}.h2{animation:soft 1.1s .75s ease-out backwards}.h3{animation:soft 1.1s 1s ease-out backwards}
 @keyframes settle{from{scale:1.12;opacity:.2}}@keyframes wipe{from{clip-path:inset(0 -5% 100% 0);translate:0 45%}to{clip-path:inset(-10% -5% -20% 0);translate:0 0}}@keyframes soft{from{opacity:0}}
 .arch{overflow:hidden;border-radius:18px;background:#182842}
-.pcard{background:#F3F7FB;border:1px solid #DDE6EF;border-radius:28px;padding:12px 12px 28px;box-sizing:border-box;transition:border-color .4s,box-shadow .5s var(--e)}.pcard:hover{border-color:#B9CCDD;box-shadow:0 18px 40px -24px rgba(10,27,46,.35)}.pcard>h3,.pcard>p{padding:0 14px}.pcard.dead:hover{border-color:#5B626C}
+.pcard{background:#F3F7FB;border:1px solid #DDE6EF;border-radius:28px;padding:12px 12px 28px;box-sizing:border-box;transition:border-color .4s,box-shadow .5s var(--e)}.pcard:hover{border-color:#B9CCDD;box-shadow:0 18px 40px -24px rgba(10,27,46,.35)}.pcard>h3,.pcard>p{padding:0 14px}
 .js-sl .sl{opacity:0;translate:-120px 0;transition:opacity .7s ease,translate .9s var(--e)}.js-sl .sl.in{opacity:1;translate:0 0}.js-sl .sl.in:nth-child(2){transition-delay:.13s}.js-sl .sl.in:nth-child(3){transition-delay:.26s}
 .ic{background:linear-gradient(160deg,#1E3858,#182842)}.js-sl .sl .ic [pathLength]{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--e) .35s}.js-sl .sl.in .ic [pathLength]{stroke-dashoffset:0}.js-sl .sl .ic .dash{opacity:0;transition:opacity .9s ease 1.2s}.js-sl .sl.in .ic .dash{opacity:1}.card:hover .ic .dash{stroke-dashoffset:-24;transition:stroke-dashoffset 1.2s linear}
 .card{overflow:hidden;background:#182842;color:#fff;border-radius:28px clamp(90px,11vw,160px) 28px 28px}
@@ -32,9 +32,9 @@ nav a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min
 @keyframes open{from{clip-path:inset(0 3.5% 0 3.5% round var(--r))}to{clip-path:inset(0 0 0 0 round 0)}}@keyframes drift{to{translate:0 90px}}
 .scrim{background:linear-gradient(180deg,rgba(8,22,39,.7),rgba(8,22,39,0) 150px),linear-gradient(90deg,rgba(8,22,39,.86) 0%,rgba(8,22,39,.62) 36%,rgba(8,22,39,.12) 70%),linear-gradient(rgba(8,22,39,.12),rgba(8,22,39,.12))}
 .dusk{position:relative;overflow:hidden;background:#0A1B2E}.dusk>*{position:relative}.dusk>.bg{position:absolute;inset:0;background:url(img/dusk.jpg) 70% 60%/cover no-repeat}.dusk>.bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,20,38,.86) 0%,rgba(6,20,38,.6) 38%,rgba(6,20,38,0) 66%)}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.bleed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.bleed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fz{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 .track{scrollbar-width:none}.track::-webkit-scrollbar{display:none}button:focus-visible,.track:focus-visible{outline:3px solid #1B5C88;outline-offset:4px}
-.slot{background:url(img/ilan.webp) 42% 100%/auto 88% no-repeat,radial-gradient(circle at 60% 33%,rgba(154,212,247,.45),rgba(154,212,247,0) 58%),linear-gradient(165deg,#1B3A5C,#0A1B2E 70%)}
+.slot{background:url(img/ilan.webp) 100% 100%/contain no-repeat;background-origin:content-box}
 .burger{display:none;position:relative;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:#9AD4F7;color:#0A1B2E;cursor:pointer}
 .burger i{position:absolute;left:17px;width:22px;height:2px;border-radius:2px;background:currentColor;top:23px}.burger i+i{top:31px;left:23px;width:16px}
 .x{display:block;background:#0A1B2E;color:#fff}.x i,.x i+i{left:17px;width:22px;top:27px;rotate:45deg;animation:cross .6s var(--e) backwards}.x i+i{rotate:-45deg}@keyframes cross{from{rotate:0deg}}
@@ -43,7 +43,7 @@ nav a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min
 @keyframes bloom{from{clip-path:circle(28px at calc(100% - 40px) 44px)}to{clip-path:circle(150% at calc(100% - 40px) 44px)}}
 .pop nav{display:flex;flex-direction:column;margin:auto 0;padding:20px 16px}.pop nav a:hover{color:#0A1B2E;text-decoration:underline;text-decoration-thickness:2px}.pop a.btn{background:#0A1B2E;color:#fff;padding:0 30px 0 22px}.pop a:focus-visible,.x:focus-visible{outline-color:#0A1B2E}.pop nav a{color:#0A1B2E;font:400 clamp(36px,11.5vw,50px)/1.1 'Frank Ruhl Libre',serif;letter-spacing:-.02em;min-height:clamp(50px,9.5dvh,72px);animation:glide .8s var(--e) backwards}
 .popend{display:flex;justify-content:flex-end;padding-right:12px;animation:soft .7s .5s backwards}@keyframes glide{from{opacity:0;translate:48px 0}}
-html:has(.pop[open]){overflow:hidden}.burger:focus-visible{outline:3px solid #fff;outline-offset:3px}
+html:has(dialog[open]){overflow:hidden}.burger:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .p0{background:#182842 url(img/acq.jpg) 50% 50%/cover}
 .p1{background:#182842 url(img/part.jpg) 50% 50%/cover}
 .p2{background:#182842 url(img/plan.jpg) 50% 50%/cover}
@@ -55,8 +55,16 @@ html:has(.pop[open]){overflow:hidden}.burger:focus-visible{outline:3px solid #ff
 .p8{background:#182842 url(img/ramot.jpg) 50% 50%/cover}
 .p9{background:#182842 url(img/hadar.jpg) 50% 50%/cover}
 .p10{background:#182842 url(img/paradise.jpg) 50% 50%/cover}
-@media(max-width:860px){.slot{background-size:contain,auto,auto;background-position:50% 100%,60% 33%,0 0}.wide{display:none!important}.burger{display:block}.two,.three,.bleed{grid-template-columns:minmax(0,1fr)}.dusk>.bg::after{background:rgba(6,20,38,.7)}.scrim{background:rgba(8,22,39,.68)}.hero>.sky,.hero>.vid{object-position:62% 50%;background-position:62% 50%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>.vid{display:none}.hero>.sky,.h1,.h2,.h3,.sl,.leaf,.lead,.pop,.pop *,.pop::backdrop{animation:none!important}*{transition:none!important}}
+.chip{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px 0 16px;border-radius:999px;background:#fff;border:1px solid #C9D8E6;color:#0A1B2E;text-decoration:none;font-weight:600;font-size:17px;transition:background .3s,color .3s,border-color .3s}.chip:hover{background:#0A1B2E;border-color:#0A1B2E;color:#fff}
+.pcard{position:relative}.pmore{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;margin:18px 14px 0;font-weight:600;color:#0A1B2E}.pmore::after{content:'';position:absolute;inset:0;border-radius:28px}.pmore i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#0A1B2E;color:#fff;transition:background .3s,color .3s,rotate .5s var(--e)}.pcard:hover .pmore i{background:#9AD4F7;color:#0A1B2E;rotate:90deg}.pmore:focus-visible::after{outline:3px solid #1B5C88;outline-offset:3px}
+dialog.proj{width:min(1240px,calc(100vw - 48px));height:min(880px,calc(100dvh - 48px));max-width:none;max-height:none;padding:0;border:0;border-radius:28px 28px 28px 140px;overflow:hidden;background:#fff;color:#0A1B2E;font:400 18px/1.6 Assistant,sans-serif}dialog.proj[open]{display:block;animation:pin .65s var(--e)}dialog.proj::backdrop{background:rgba(6,18,33,.62);backdrop-filter:blur(8px);animation:soft .4s}@keyframes pin{from{opacity:0;transform:translateY(48px) scale(.97)}}
+.pj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);height:100%}.pimg{height:100%;background-size:cover!important}.ptx{overflow-y:auto;overscroll-behavior:contain;padding:clamp(36px,4.5vw,72px) clamp(28px,4.5vw,72px) 64px}.ptx:focus-visible{outline:none}
+.ptx h2{font-size:clamp(38px,3.8vw,56px);line-height:1.02;letter-spacing:-.025em;padding-right:56px}.psub{margin-top:12px;font-weight:600;color:#1B5C88}.ptag{margin:28px 0 8px;font-family:'Frank Ruhl Libre',serif;font-size:clamp(24px,2vw,30px);line-height:1.25}.ptx>p{margin-top:16px}.ptx h4{margin:44px 0 6px;font-family:'Frank Ruhl Libre',serif;font-weight:400;font-size:26px}
+.tw{overflow-x:auto}.ptx table{width:100%;border-collapse:collapse;font-size:16px}.ptx th{text-align:left;font-weight:600;padding:12px 16px 10px 0;border-bottom:2px solid #0A1B2E}.ptx td{padding:11px 16px 11px 0;border-bottom:1px solid #DDE6EF;vertical-align:top}.ptx td:first-child{color:#3D5268;width:46%}.ptx td+td{font-weight:600}.ptx tr:last-child td{border-bottom:0}
+.ptx .sig{margin-top:40px;padding:24px 28px;background:#E3EEF7;border-radius:18px 18px 18px 64px}.ptx .pnote{margin-top:20px;font-size:15px;line-height:1.55;color:#465B70}
+.px{position:absolute;top:18px;right:18px;width:52px;height:52px;border:0;background:#0A1B2E;color:#fff;cursor:pointer;display:grid;place-items:center;z-index:2}.px:focus-visible{outline:3px solid #1B5C88;outline-offset:3px}
+@media(max-width:860px){dialog.proj{width:calc(100vw - 16px);height:calc(100dvh - 16px);border-radius:24px 24px 24px 72px}.pj{grid-template-columns:minmax(0,1fr);grid-template-rows:32dvh minmax(0,1fr)}.px{background:#fff;color:#0A1B2E}.slot{min-height:440px!important;padding-top:0!important}.fz>.slot{order:2}.wide{display:none!important}.burger{display:block}.two,.three,.bleed{grid-template-columns:minmax(0,1fr)}.dusk>.bg::after{background:rgba(6,20,38,.7)}.scrim{background:rgba(8,22,39,.68)}.hero>.sky,.hero>.vid{object-position:62% 50%;background-position:62% 50%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>.vid{display:none}.hero>.sky,.h1,.h2,.h3,.sl,.leaf,.lead,.pop,dialog.proj,dialog.proj::backdrop,.pop *,.pop::backdrop{animation:none!important}*{transition:none!important}}
 </style>
 
 </head>
@@ -97,7 +105,7 @@ html:has(.pop[open]){overflow:hidden}.burger:focus-visible{outline:3px solid #ff
 <section id="fund" class="leaf" style="background: #0A1B2E; color: #FFFFFF; padding: clamp(80px, 9vw, 136px) max(clamp(24px, 5.5vw, 80px), calc((100vw - 1290px) / 2))">
 <h2 data-rv="wipe" style="font-size: clamp(46px, 7.6vw, 112px); line-height: 0.98; letter-spacing: -0.03em; max-width: 9em">Introducing the DV Rose Fund</h2>
 <div class="two" data-rv="soft" style="margin-top: clamp(40px, 4.5vw, 64px)">
-<p style="font-family: 'Frank Ruhl Libre', serif; font-size: clamp(27px, 2.6vw, 37px); line-height: 1.24; color: #9AD4F7">A proposed ₪200M real estate fund, led by Ilan Rosenthal, targeting 4–8 investments across Israel.</p>
+<p style="font-family: 'Frank Ruhl Libre', serif; font-size: clamp(27px, 2.6vw, 37px); line-height: 1.24; color: #9AD4F7">A proposed ₪200M real estate fund, led by DV Rose, targeting 4–8 investments across Israel.</p>
 <div style="display: flex; flex-direction: column; gap: 18px; max-width: 36em">
 <p>The DV Rose Fund builds on Ilan Rosenthal's extensive experience in Israeli real estate, bringing together expertise and capital to invest in compelling opportunities across the country.</p>
 <p>With Israel's growing population, evolving real estate market, and significant opportunities for reconstruction and development, DV Rose is positioned to participate in the country's next chapter of growth.</p>
@@ -132,14 +140,14 @@ html:has(.pop[open]){overflow:hidden}.burger:focus-visible{outline:3px solid #ff
 </div>
 <div class="track" id="trk" role="region" aria-labelledby="sel" tabindex="0" style="margin-top: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 max(clamp(24px, 5.5vw, 80px), calc((100vw - 1290px) / 2))">
 <ul style="display: flex; gap: 24px; width: max-content; padding: 0 max(clamp(24px, 5.5vw, 80px), calc((100vw - 1290px) / 2))">
-<li class="pcard" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start"><div class="arch" data-rv="rise"><div class="p3" role="img" aria-label="Concept model of a tower on a podium, with the proposed upper floors in light blue" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Epstein Tower</h3><p style="margin-top: 4px; font-weight: 600; color: #1B5C88">Jerusalem</p><p style="margin-top: 10px">241 planned residences in a major mixed-use development.</p></li>
-<li class="pcard" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start"><div class="arch" data-rv="rise"><div class="p4" role="img" aria-label="Concept model of a tower and a lower block on a shared podium" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Forest Tower</h3><p style="margin-top: 4px; font-weight: 600; color: #1B5C88">Jerusalem</p><p style="margin-top: 10px">150 planned residences and 3,200 sqm of commercial and employment space.</p></li>
-<li class="pcard" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start"><div class="arch" data-rv="rise"><div class="p5" role="img" aria-label="Concept model of three towers on a shared podium" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Tikvatenu</h3><p style="margin-top: 4px; font-weight: 600; color: #1B5C88">Jerusalem</p><p style="margin-top: 10px">A large-scale mixed-use planning initiative covering approximately 130,000 sqm.</p></li>
-<li class="pcard" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start"><div class="arch" data-rv="rise"><div class="p6" role="img" aria-label="Concept model of two buildings, with the proposed added floors in light blue" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Ledorot</h3><p style="margin-top: 4px; font-weight: 600; color: #1B5C88">Beit Shemesh</p><p style="margin-top: 10px">A strategic land investment involving proposed expansion of development rights to approximately 50,025 sqm.</p></li>
-<li class="pcard" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start"><div class="arch" data-rv="rise"><div class="p7" role="img" aria-label="Concept model of seven apartment buildings" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Nof Beitar</h3><p style="margin-top: 4px; font-weight: 600; color: #1B5C88">Beitar Illit</p><p style="margin-top: 10px">A residential development project comprising 198 planned apartments.</p></li>
-<li class="pcard" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start"><div class="arch" data-rv="rise"><div class="p8" role="img" aria-label="Concept model of a low-rise shopping center" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Ramot Shopping Center</h3><p style="margin-top: 4px; font-weight: 600; color: #1B5C88">Be'er Sheva</p><p style="margin-top: 10px">A 3,610 sqm income-producing commercial property.</p></li>
-<li class="pcard" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start"><div class="arch" data-rv="rise"><div class="p9" role="img" aria-label="Concept model of a commercial building, with the potential hotel floors in light blue" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Hadar Complex</h3><p style="margin-top: 4px; font-weight: 600; color: #1B5C88">Tiberias</p><p style="margin-top: 10px">A commercial property with additional hospitality development potential.</p></li>
-<li class="pcard dead" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start; background: #3B4048; border-color: #3B4048; color: #F1F3F5"><div class="arch" data-rv="rise"><div class="p10" role="img" aria-label="Concept model of a resort with villas, in grey because it did not proceed" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Paradise Park</h3><p style="margin-top: 4px; font-weight: 600; color: #C4CBD3">Jamaica</p><p style="margin-top: 10px; color: #DDE1E6">An international resort and residential development concept that was explored but did not proceed.</p></li>
+<li class="pcard" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start"><div class="arch" data-rv="rise"><div class="p3" role="img" aria-label="Concept model of a tower on a podium, with the proposed upper floors in light blue" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Epstein Tower</h3><p style="margin-top: 4px; font-weight: 600; color: #1B5C88">Jerusalem</p><p style="margin-top: 10px">241 planned residences in a major mixed-use development.</p><button type="button" class="pmore" onclick="c.v.openP0(event)" aria-label="View project details: Epstein Tower"><span>View project</span><i><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"></path></svg></i></button></li>
+<li class="pcard" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start"><div class="arch" data-rv="rise"><div class="p4" role="img" aria-label="Concept model of a tower and a lower block on a shared podium" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Forest Tower</h3><p style="margin-top: 4px; font-weight: 600; color: #1B5C88">Jerusalem</p><p style="margin-top: 10px">150 planned residences and 3,200 sqm of commercial and employment space.</p><button type="button" class="pmore" onclick="c.v.openP1(event)" aria-label="View project details: Forest Tower"><span>View project</span><i><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"></path></svg></i></button></li>
+<li class="pcard" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start"><div class="arch" data-rv="rise"><div class="p5" role="img" aria-label="Concept model of three towers on a shared podium" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Tikvatenu</h3><p style="margin-top: 4px; font-weight: 600; color: #1B5C88">Jerusalem</p><p style="margin-top: 10px">A large-scale mixed-use planning initiative covering approximately 130,000 sqm.</p><button type="button" class="pmore" onclick="c.v.openP2(event)" aria-label="View project details: Tikvatenu"><span>View project</span><i><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"></path></svg></i></button></li>
+<li class="pcard" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start"><div class="arch" data-rv="rise"><div class="p6" role="img" aria-label="Concept model of two buildings, with the proposed added floors in light blue" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Ledorot</h3><p style="margin-top: 4px; font-weight: 600; color: #1B5C88">Beit Shemesh</p><p style="margin-top: 10px">A strategic land investment involving proposed expansion of development rights to approximately 50,025 sqm.</p><button type="button" class="pmore" onclick="c.v.openP3(event)" aria-label="View project details: Ledorot"><span>View project</span><i><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"></path></svg></i></button></li>
+<li class="pcard" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start"><div class="arch" data-rv="rise"><div class="p7" role="img" aria-label="Concept model of seven apartment buildings" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Nof Beitar</h3><p style="margin-top: 4px; font-weight: 600; color: #1B5C88">Beitar Illit</p><p style="margin-top: 10px">A residential development project comprising 198 planned apartments.</p><button type="button" class="pmore" onclick="c.v.openP4(event)" aria-label="View project details: Nof Beitar"><span>View project</span><i><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"></path></svg></i></button></li>
+<li class="pcard" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start"><div class="arch" data-rv="rise"><div class="p8" role="img" aria-label="Concept model of a low-rise shopping center" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Ramot Shopping Center</h3><p style="margin-top: 4px; font-weight: 600; color: #1B5C88">Be'er Sheva</p><p style="margin-top: 10px">A 3,610 sqm income-producing commercial property.</p><button type="button" class="pmore" onclick="c.v.openP5(event)" aria-label="View project details: Ramot Shopping Center"><span>View project</span><i><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"></path></svg></i></button></li>
+<li class="pcard" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start"><div class="arch" data-rv="rise"><div class="p9" role="img" aria-label="Concept model of a commercial building, with the potential hotel floors in light blue" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Hadar Complex</h3><p style="margin-top: 4px; font-weight: 600; color: #1B5C88">Tiberias</p><p style="margin-top: 10px">A commercial property with additional hospitality development potential.</p><button type="button" class="pmore" onclick="c.v.openP6(event)" aria-label="View project details: Hadar Complex"><span>View project</span><i><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"></path></svg></i></button></li>
+<li class="pcard" style="flex: 0 0 clamp(270px, 27vw, 380px); scroll-snap-align: start"><div class="arch" data-rv="rise"><div class="p10" role="img" aria-label="Concept model of a resort with villas, in grey because it did not proceed" style="width: 100%; aspect-ratio: 1 / 1; display: block"></div></div><h3 style="margin-top: 22px; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em">Paradise Park</h3><p style="margin-top: 4px; font-weight: 600; color: #1B5C88">Jamaica</p><p style="margin-top: 10px">An international resort and residential development concept that was explored but did not proceed.</p><button type="button" class="pmore" onclick="c.v.openP7(event)" aria-label="View project details: Paradise Park"><span>View project</span><i><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"></path></svg></i></button></li>
 </ul>
 </div>
 <div style="padding: 0 max(clamp(24px, 5.5vw, 80px), calc((100vw - 1290px) / 2))">
@@ -147,19 +155,25 @@ html:has(.pop[open]){overflow:hidden}.burger:focus-visible{outline:3px solid #ff
 </div>
 </section>
 
-<section id="founder" class="bleed" style="background: #E3EEF7">
-<div class="slot" data-rv="sweep" role="img" aria-label="Ilan Rosenthal, founder of DV Rose" style="width: 100%; height: 100%; min-height: 560px; overflow: hidden; border-radius: 0 clamp(180px, 26vw, 420px) clamp(180px, 26vw, 420px) 0; color: #FFFFFF; display: flex; align-items: flex-end; box-sizing: border-box"></div>
-<div style="align-self: center; padding: clamp(80px, 9vw, 136px) max(clamp(24px, 5.5vw, 80px), calc((100vw - 1290px) / 2)) clamp(80px, 9vw, 136px) clamp(24px, 6vw, 88px)">
+<section id="founder" class="bleed fz" style="background: #E3EEF7">
+<div style="align-self: center; padding: clamp(80px, 9vw, 136px) clamp(24px, 4vw, 56px) clamp(80px, 9vw, 136px) max(clamp(24px, 5.5vw, 80px), calc((100vw - 1290px) / 2))">
 <p style="font-weight: 600; color: #1B5C88">Our Founder</p>
 <h2 data-rv="wipe" style="margin-top: 16px; font-size: clamp(42px, 5vw, 76px); line-height: 1; letter-spacing: -0.025em">Ilan Rosenthal</h2>
 <p style="margin-top: 14px; font-weight: 600">Founder, DV Rose</p>
-<p style="margin-top: 36px; font-family: 'Frank Ruhl Libre', serif; font-size: clamp(25px, 2.2vw, 31px); line-height: 1.3">Ilan Rosenthal is an Israeli real estate entrepreneur with experience dating back to 1992.</p>
+<div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px">
+<a class="chip" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"></path></svg>LinkedIn</a>
+<a class="chip" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"></path></svg>Wikipedia</a>
+<a class="chip" href="#"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M4 7l8 6 8-6"></path></svg>Email Ilan</a>
+</div>
+<p style="margin-top: 40px; font-family: 'Frank Ruhl Libre', serif; font-size: clamp(25px, 2.2vw, 31px); line-height: 1.3">Ilan Rosenthal is an Israeli real estate entrepreneur with experience dating back to 1997.</p>
 <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 18px; max-width: 34em">
-<p>Over more than three decades, Ilan has built extensive expertise in identifying investment opportunities, navigating complex planning processes, and structuring real estate transactions.</p>
-<p>Through DV Rose, he has worked with leading architects, developers, financial institutions, and investors from Israel and across the world, including the US, UK, Canada, Mexico, Brazil, and Belgium.</p>
-<p>Today, he brings this experience and his extensive network to the DV Rose Fund, connecting international investors with opportunities across Israel's real estate market.</p>
+<p>Over nearly three decades, Ilan has built extensive expertise in identifying investment opportunities, navigating complex planning processes, and structuring real estate transactions.</p>
+<p>Through DV Rose, he has worked with leading architects, developers, financial institutions, and investors from Israel and around the world, including the US, UK, Canada, Mexico, Brazil, Switzerland, and Belgium.</p>
+<p>Ilan lives in Beit Shemesh with his wife, and together they are blessed with five children.</p>
+<p>Today, he brings his experience, extensive network, and deep connection to Israel to the DV Rose Fund, connecting international investors with opportunities across Israel’s real estate market.</p>
 </div>
 </div>
+<div class="slot" data-rv="sweep" role="img" aria-label="Ilan Rosenthal, founder of DV Rose" style="width: 100%; height: 100%; min-height: 560px; box-sizing: border-box; padding-top: 56px"></div>
 </section>
 
 <div style="background: #E3EEF7">
@@ -173,6 +187,197 @@ html:has(.pop[open]){overflow:hidden}.burger:focus-visible{outline:3px solid #ff
 </div>
 </section>
 </div>
+
+<dialog class="proj" aria-labelledby="pt0" onclick="c.v.tapProj(event)">
+<div class="pj">
+<div class="pimg p3" role="img" aria-label="Concept model of a tower on a podium, with the proposed upper floors in light blue"></div>
+<div class="ptx" tabindex="0">
+<h2 id="pt0">Epstein Tower</h2>
+<p class="psub">Ein Kerem, Jerusalem | Residential, Hospitality &amp; Mixed-Use Development</p>
+<p class="ptag">A landmark vision for Jerusalem's western gateway</p>
+<p>Epstein Tower represents one of the most ambitious planning initiatives undertaken by Ilan Rosenthal's real estate group. Located on Epstein Street near Ein Kerem, Mount Herzl and Yad Vashem, the property occupies a strategic position along Jerusalem's expanding light-rail corridor.</p>
+<p>The site was acquired in 2017 through a complex, court-approved transaction involving multiple ownership interests. Rather than pursue the existing development rights, the group identified an opportunity to transform the property into a substantially larger residential and mixed-use destination.</p>
+<p>Working with internationally renowned architecture firm Adrian Smith + Gordon Gill Architecture (AS+GG), the group advanced a plan to increase the residential program from 82 apartments to 241, incorporating a 42-floor residential tower, hotel and commercial facilities, and dedicated cultural space.</p>
+<p>An important feature of the investment was its ability to generate income during the planning process. In August 2017, the group leased the existing approximately 5,000 m² building to the Jerusalem Municipality, with historical annual rent of approximately ₪4 million. This helped offset ownership and holding costs while the planning process progressed.</p>
+<p>The proposal subsequently received district-level planning approval and was referred for further national-level consideration.</p>
+<p>Epstein Tower demonstrates the group's ability to identify potential within complicated ownership structures, coordinate major international design partnerships, and pursue substantial value creation through planning enhancement.</p>
+<h4>Key Property Statistics</h4>
+<div class="tw"><table><tbody><tr><td>Location</td><td>Epstein Street, Ein Kerem, Jerusalem</td></tr><tr><td>Original acquisition</td><td>June 2017</td></tr><tr><td>Land area</td><td>Approximately 5,639 m²</td></tr><tr><td>Original residential rights</td><td>82 apartments</td></tr><tr><td>Proposed residential units</td><td>241</td></tr><tr><td>Proposed residential floors</td><td>42</td></tr><tr><td>Residential development area</td><td>Approximately 30,000 m²</td></tr><tr><td>Hotel and commercial uses</td><td>Approximately 11,900 m²</td></tr><tr><td>Cultural facilities</td><td>Approximately 6,000 m²</td></tr><tr><td>Architect</td><td>Adrian Smith + Gordon Gill Architecture</td></tr><tr><td>Historical municipal lease</td><td>Approximately ₪4M annually</td></tr><tr><td>Planning milestone</td><td>District-level approval</td></tr><tr><td>Historical management revenue projection</td><td>₪1.942 billion</td></tr><tr><td>Historical management profit projection</td><td>₪576 million</td></tr><tr><td>Historical ownership status</td><td>Sold within the DV Ivory transaction, January 2026</td></tr></tbody></table></div>
+<p class="sig"><strong>Investment significance:</strong> Creating substantial additional development potential through strategic acquisition, income generation during planning, and complex entitlement enhancement.</p>
+<p class="pnote">The financial forecasts were prepared using historical management assumptions and were not realized project returns. The 2026 sale formed part of a corporate holding-company transaction.</p>
+</div>
+</div>
+<button type="button" class="round px" aria-label="Close project details" onclick="c.v.closeProj(event)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"></path></svg></button>
+</dialog>
+<dialog class="proj" aria-labelledby="pt1" onclick="c.v.tapProj(event)">
+<div class="pj">
+<div class="pimg p4" role="img" aria-label="Concept model of a tower and a lower block on a shared podium"></div>
+<div class="ptx" tabindex="0">
+<h2 id="pt1">Forest Tower — Bezeq Complex</h2>
+<p class="psub">Kiryat Yovel, Jerusalem | Residential &amp; Mixed-Use Development</p>
+<p class="ptag">Transforming obsolete infrastructure into an urban destination</p>
+<p>Forest Tower is a planning-led redevelopment project located on Henrietta Szold Street in Jerusalem's Kiryat Yovel neighborhood.</p>
+<p>The property was originally occupied by an obsolete Bezeq telecommunications exchange. Recognizing its location near Jerusalem's expanding light-rail system and the Asbestonim park, Ilan Rosenthal's group acquired the former exchange property and an adjacent plot in August and October 2016.</p>
+<p>The opportunity involved more than redeveloping an individual parcel. The group coordinated with the Jerusalem Municipality and the Israel Land Authority, which controlled neighboring land, to advance a unified planning program.</p>
+<p>The resulting development concept, designed by Yashar Architects, comprises 150 residences in a tower rising approximately 104 meters, with commercial, employment and public facilities at its base. The design emphasizes the property's hillside location, views toward Ein Kerem, and integration with the neighboring public park.</p>
+<p>The project reached approved-plan status, with an excavation and shoring permit issued and an application for a full building permit subsequently submitted.</p>
+<p>Forest Tower illustrates a central element of the DV Rose approach: identifying underutilized urban sites, bringing together public and private stakeholders, and transforming outdated land uses into higher-value developments that respond to changing city needs.</p>
+<h4>Key Property Statistics</h4>
+<div class="tw"><table><tbody><tr><td>Location</td><td>Henrietta Szold Street, Kiryat Yovel, Jerusalem</td></tr><tr><td>Acquisition period</td><td>August–October 2016</td></tr><tr><td>Main building plot</td><td>Approximately 1.76 dunams</td></tr><tr><td>Additional public/open space</td><td>Approximately 2.56 dunams</td></tr><tr><td>Planned residences</td><td>150</td></tr><tr><td>Residential floors</td><td>25</td></tr><tr><td>Podium floors</td><td>5</td></tr><tr><td>Approximate height</td><td>104 meters</td></tr><tr><td>Total development area</td><td>24,116 m²</td></tr><tr><td>Commercial and employment area</td><td>3,200 m²</td></tr><tr><td>Public and cultural area</td><td>Approximately 3,000 m²</td></tr><tr><td>Architect</td><td>Yashar Architects</td></tr><tr><td>Historical management revenue projection</td><td>₪700M</td></tr><tr><td>Historical management profit projection</td><td>₪103M</td></tr><tr><td>Planned completion in historical forecast</td><td>June 2027</td></tr><tr><td>Historical ownership status</td><td>Sold within DV Ivory, January 2026</td></tr></tbody></table></div>
+<p class="sig"><strong>Investment significance:</strong> Converting outdated infrastructure into valuable residential and commercial uses through coordinated planning, strategic location selection, and public-private cooperation.</p>
+<p class="pnote">The historical completion date and financial projections should not be interpreted as the project's verified current status or realized financial performance.</p>
+</div>
+</div>
+<button type="button" class="round px" aria-label="Close project details" onclick="c.v.closeProj(event)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"></path></svg></button>
+</dialog>
+<dialog class="proj" aria-labelledby="pt2" onclick="c.v.tapProj(event)">
+<div class="pj">
+<div class="pimg p5" role="img" aria-label="Concept model of three towers on a shared podium"></div>
+<div class="ptx" tabindex="0">
+<h2 id="pt2">Tikvatenu Complex</h2>
+<p class="psub">Romema, Jerusalem | Land Rights &amp; Mixed-Use Planning Enhancement</p>
+<p class="ptag">Unlocking potential through transaction structuring</p>
+<p>The Tikvatenu project demonstrates Ilan Rosenthal's expertise in resolving complicated property situations and structuring transactions that capture value from future development rights.</p>
+<p>Situated at 5 HaMag Street in Jerusalem's Romema neighborhood, the property occupies a highly strategic location near the city's western transportation hub, including Yitzhak Navon railway station, the central bus station and light-rail infrastructure.</p>
+<p>The site had been affected by an ownership and control dispute lasting approximately 15 years, limiting its development potential.</p>
+<p>Following an extended period of legal and commercial negotiations, DV Rose secured an option in December 2021 to acquire the property for ₪120 million plus VAT.</p>
+<p>Within approximately 60 days, the group assigned that option to Swiss investor Degel AG for ₪37 million plus VAT. Importantly, the transaction was structured to preserve an additional economic entitlement: a right to 20% of the value of qualifying new development rights approved within the specified contractual period, after relevant costs and levies.</p>
+<p>The purchaser subsequently advanced an ambitious mixed-use concept designed by AS+GG, featuring three towers, residential units, employment uses, hospitality, and commercial facilities. The proposed development comprised approximately 130,000 m² of above-ground space.</p>
+<p>Unlike a conventional development transaction, the Tikvatenu strategy demonstrated how value could be crystallized through acquisition rights, legal resolution, and transaction structuring before physical construction.</p>
+<h4>Key Property Statistics</h4>
+<div class="tw"><table><tbody><tr><td>Location</td><td>5 HaMag Street, Romema, Jerusalem</td></tr><tr><td>Original option agreement</td><td>December 23, 2021</td></tr><tr><td>Underlying purchase-option price</td><td>₪120M plus VAT</td></tr><tr><td>Option assignment</td><td>February 21, 2022</td></tr><tr><td>Assignment consideration</td><td>₪37M plus VAT</td></tr><tr><td>Time to assignment</td><td>Approximately 60 days</td></tr><tr><td>Retained economic entitlement</td><td>20% of qualifying additional planning-rights value</td></tr><tr><td>Existing development rights</td><td>Approximately 15,885 m²</td></tr><tr><td>Proposed development area</td><td>Approximately 130,000 m² above ground</td></tr><tr><td>Proposed towers</td><td>3</td></tr><tr><td>Proposed tower heights</td><td>Approximately 30–70 floors</td></tr><tr><td>Architect</td><td>AS+GG</td></tr><tr><td>Historical whole-project revenue projection</td><td>₪1.321 billion</td></tr><tr><td>Historical whole-project profit projection</td><td>₪107M</td></tr><tr><td>Historical ownership status</td><td>Participation right included in January 2026 DV Ivory sale</td></tr></tbody></table></div>
+<p class="sig"><strong>Investment significance:</strong> Structuring a rapid realization of contractual rights while retaining participation in potential future planning gains.</p>
+<p class="pnote">The ₪37M is assignment consideration, not disclosed net profit. The ₪107M forecast relates to the underlying proposed development and is not directly attributable to DV Rose.</p>
+</div>
+</div>
+<button type="button" class="round px" aria-label="Close project details" onclick="c.v.closeProj(event)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"></path></svg></button>
+</dialog>
+<dialog class="proj" aria-labelledby="pt3" onclick="c.v.tapProj(event)">
+<div class="pj">
+<div class="pimg p6" role="img" aria-label="Concept model of two buildings, with the proposed added floors in light blue"></div>
+<div class="ptx" tabindex="0">
+<h2 id="pt3">Ledorot — IV 62</h2>
+<p class="psub">Ramat Beit Shemesh D3 | Land &amp; Planning Enhancement</p>
+<p class="ptag">Turning overlooked land into a major development opportunity</p>
+<p>Ledorot is a particularly clear example of the DV Rose group's ability to identify opportunities in overlooked land and create value through tenant relationships, planning progress, and development-rights enhancement.</p>
+<p>Located on Lot 902 in Ramat Beit Shemesh D3, the property was initially offered by the Israel Land Authority in 2019, but the tender received no bids.</p>
+<p>In February 2021, the group successfully acquired the land through a subsequent tender for a total of approximately ₪55.7 million, including the winning bid and development levies.</p>
+<p>At acquisition, the property carried approximately 21,100 m² of principal development rights, mainly for senior living, commercial facilities and employment.</p>
+<p>The group subsequently secured a significant commercial leasing commitment from Shufersal, which agreed in June 2021 to lease approximately 5,470 m² for an initial ten-year period with extension options.</p>
+<p>This established a significant commercial tenant relationship before full-scale development.</p>
+<p>The project progressed further with the issuance of an excavation, shoring and foundations permit in January 2024.</p>
+<p>Working with the planning and design team, DV Rose advanced a substantially expanded development proposal, introducing 201 residential apartments alongside approximately 200 senior-living units, with additional commercial and employment space.</p>
+<p>The proposed plan increased principal development rights from approximately 21,100 m² to 50,025 m²—an increase of 28,925 m².</p>
+<p>In November 2024, an independent appraisal by Haushner Malul assessed the property at approximately ₪85.1 million. EY subsequently incorporated additional value associated with the deposited planning proposal, using an estimated land value of ₪92 million in its February 2025 analysis.</p>
+<p>The project demonstrates how tenant commitments, statutory planning progress, and proactive land-use enhancement can create measurable value before a completed development is delivered.</p>
+<h4>Key Property Statistics</h4>
+<div class="tw"><table><tbody><tr><td>Location</td><td>Lot 902, Ramat Beit Shemesh D3</td></tr><tr><td>Land area</td><td>Approximately 7,825 m²</td></tr><tr><td>Acquisition</td><td>February 2021</td></tr><tr><td>Winning tender bid</td><td>₪19.9M</td></tr><tr><td>Development levies</td><td>₪35.8M</td></tr><tr><td>Total initial tender cost</td><td>₪55.7M</td></tr><tr><td>Historical full cost basis</td><td>₪79.9M as of October 2024</td></tr><tr><td>Existing principal development rights</td><td>21,100 m²</td></tr><tr><td>Proposed principal development rights</td><td>50,025 m²</td></tr><tr><td>Proposed increase</td><td>28,925 m²</td></tr><tr><td>Proposed apartments</td><td>201</td></tr><tr><td>Proposed senior-living units</td><td>200</td></tr><tr><td>Shufersal lease area</td><td>5,470 m²</td></tr><tr><td>Historical indexed monthly Shufersal rent</td><td>Approximately ₪498,000 as of November 2024</td></tr><tr><td>Permit milestone</td><td>Excavation/foundation permit, January 2024</td></tr><tr><td>Proposed plan deposit</td><td>January 2025</td></tr><tr><td>Independent appraisal</td><td>₪85.1M, November 2024</td></tr><tr><td>EY land-value estimate</td><td>₪92M, February 2025</td></tr><tr><td>Historical ownership status</td><td>Retained by DV Rose following January 2026 DV Ivory sale</td></tr></tbody></table></div>
+<h4>Development Program</h4>
+<div class="tw"><table><thead><tr><th>Use</th><th>Previously approved area</th><th>Proposed area</th></tr></thead><tbody><tr><td>Residential</td><td>0 m²</td><td>17,790 m²</td></tr><tr><td>Senior living</td><td>14,400 m²</td><td>14,400 m²</td></tr><tr><td>Commercial</td><td>2,000 m²</td><td>6,450 m²</td></tr><tr><td>Employment</td><td>4,700 m²</td><td>11,385 m²</td></tr><tr><td><strong>Total</strong></td><td><strong>21,100 m²</strong></td><td><strong>50,025 m²</strong></td></tr></tbody></table></div>
+<p class="sig"><strong>Investment significance:</strong> Acquiring an overlooked public-tender site, establishing commercial tenant demand, and advancing an expanded planning program to unlock additional land value.</p>
+<p class="pnote">The original appraisal was prepared for bank-security purposes. The ₪92M EY figure incorporates planning assumptions and is not a realized sale price.</p>
+</div>
+</div>
+<button type="button" class="round px" aria-label="Close project details" onclick="c.v.closeProj(event)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"></path></svg></button>
+</dialog>
+<dialog class="proj" aria-labelledby="pt4" onclick="c.v.tapProj(event)">
+<div class="pj">
+<div class="pimg p7" role="img" aria-label="Concept model of seven apartment buildings"></div>
+<div class="ptx" tabindex="0">
+<h2 id="pt4">Nof Beitar</h2>
+<p class="psub">Beitar Illit | Residential Development &amp; Structured Project Finance</p>
+<p class="ptag">Combining residential demand with sophisticated capital structuring</p>
+<p>Nof Beitar is a planned residential development in Beitar Illit, a community characterized by a young and growing population and sustained demand for family housing.</p>
+<p>The project comprises 198 planned apartments across seven residential buildings situated on approximately 7.5 dunams of land.</p>
+<p>In November 2024, M.O. Nof Beitar Ltd., then part of the DV Ivory group, entered into a conditional agreement to acquire the development rights for approximately ₪125.2 million plus VAT.</p>
+<p>The acquisition was structured around an existing planning framework and an excavation permit, with legal conditions addressing pending administrative proceedings.</p>
+<p>A defining feature of the project was its financing structure.</p>
+<p>The total historical development budget was approximately ₪385 million, including land acquisition, construction, development expenses and financing.</p>
+<p>The participating banks required approximately ₪56 million of equity-equivalent funding, representing around 15% of total project costs.</p>
+<p>The arrangement combined mezzanine debt with shareholder loans supported by financial partners including Memorand and Mizrahi-Tefahot, allowing the project to progress within a negotiated capital structure.</p>
+<p>The historical business plan projected approximately ₪466.8 million in residential sales revenue against total costs of approximately ₪385 million, producing projected pre-tax project profit of approximately ₪81.8 million.</p>
+<p>The investment illustrates DV Rose's experience not only in sourcing development projects but also in structuring complicated transactions involving institutional capital, banks, shareholder arrangements and project-specific legal conditions.</p>
+<h4>Key Property Statistics</h4>
+<div class="tw"><table><tbody><tr><td>Location</td><td>Beitar Illit</td></tr><tr><td>Land area</td><td>Approximately 7.5 dunams</td></tr><tr><td>Planned apartments</td><td>198</td></tr><tr><td>Residential buildings</td><td>7</td></tr><tr><td>Residential floors per building</td><td>6</td></tr><tr><td>Acquisition agreement</td><td>November 28, 2024</td></tr><tr><td>Land purchase price</td><td>₪125.23M plus VAT</td></tr><tr><td>Historical total development budget</td><td>₪385.05M</td></tr><tr><td>Historical projected sales</td><td>₪466.80M</td></tr><tr><td>Historical projected project profit</td><td>₪81.76M</td></tr><tr><td>Projected profit on revenue</td><td>17.5%</td></tr><tr><td>Projected profit on cost</td><td>21.2%</td></tr><tr><td>Projected average revenue per home</td><td>Approximately ₪2.36M</td></tr><tr><td>Projected average cost per home</td><td>Approximately ₪1.94M</td></tr><tr><td>Projected profit per home</td><td>Approximately ₪413,000</td></tr><tr><td>Required financing contribution</td><td>Approximately ₪56M</td></tr><tr><td>Mezzanine financing</td><td>Approximately ₪20M</td></tr><tr><td>Shareholder loans</td><td>Approximately ₪36M</td></tr><tr><td>Architect</td><td>Dvir Yehiam Architects</td></tr><tr><td>Historical ownership status</td><td>Sold within DV Ivory, January 2026</td></tr></tbody></table></div>
+<p class="sig"><strong>Investment significance:</strong> Combining development expertise, capital structuring, institutional financial relationships, and disciplined project underwriting to advance a substantial residential opportunity.</p>
+<p class="pnote">All development revenues, costs and profits above are historical management forecasts, not verified realized results. The acquisition was subject to contractual and legal conditions.</p>
+</div>
+</div>
+<button type="button" class="round px" aria-label="Close project details" onclick="c.v.closeProj(event)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"></path></svg></button>
+</dialog>
+<dialog class="proj" aria-labelledby="pt5" onclick="c.v.tapProj(event)">
+<div class="pj">
+<div class="pimg p8" role="img" aria-label="Concept model of a low-rise shopping center"></div>
+<div class="ptx" tabindex="0">
+<h2 id="pt5">Ramot Shopping Center</h2>
+<p class="psub">Be'er Sheva | Income-Producing Commercial Real Estate</p>
+<p class="ptag">Stable commercial income within a growing regional market</p>
+<p>Ramot Shopping Center is a neighborhood commercial property located in the Ramot area of Be'er Sheva, one of southern Israel's primary urban and employment centers.</p>
+<p>Unlike the group's planning-intensive residential developments, Ramot represented an investment in operating commercial real estate, providing exposure to income-producing property and established retail demand.</p>
+<p>The center comprises approximately 3,610 m² of commercial space, with major national tenants including Shufersal and Super-Pharm.</p>
+<p>The property achieved a reported 100% occupancy rate in the historical operating period covered by the group's financial materials.</p>
+<p>Net operating income increased from approximately ₪4.2 million in 2021 to ₪5 million in 2023, reflecting income growth during the group's period of involvement.</p>
+<p>Using historical operating income and a capitalization approach, management estimated the property's value at approximately ₪73.6 million.</p>
+<p>The investment demonstrates another dimension of DV Rose's experience: maintaining tenant relationships, managing commercial properties, and generating income from assets with established users.</p>
+<p>Income-producing holdings also provided diversification alongside the group's longer-duration planning and development investments.</p>
+<h4>Key Property Statistics</h4>
+<div class="tw"><table><tbody><tr><td>Location</td><td>Ramot, Be'er Sheva</td></tr><tr><td>Property type</td><td>Neighborhood commercial center</td></tr><tr><td>Commercial area</td><td>Approximately 3,610 m²</td></tr><tr><td>Historical occupancy</td><td>100%</td></tr><tr><td>Major tenants</td><td>Shufersal and Super-Pharm</td></tr><tr><td>Anchor-tenant area</td><td>Approximately 2,600 m²</td></tr><tr><td>Historical NOI, 2021</td><td>₪4.2M</td></tr><tr><td>Historical NOI, 2023</td><td>₪5.0M</td></tr><tr><td>NOI growth, 2021–2023</td><td>Approximately 19%</td></tr><tr><td>Historical management valuation</td><td>₪73.6M</td></tr><tr><td>Implied capitalization rate</td><td>Approximately 6.8%</td></tr><tr><td>Historical ownership status</td><td>Sold within DV Ivory, January 2026</td></tr></tbody></table></div>
+<p class="sig"><strong>Investment significance:</strong> Demonstrating commercial asset management, tenant retention, and recurring income generation alongside development-related activity.</p>
+<p class="pnote">NOI figures represent historical property-level operating income, not distributions or net profit attributable to investors. The valuation is a historical management estimate.</p>
+</div>
+</div>
+<button type="button" class="round px" aria-label="Close project details" onclick="c.v.closeProj(event)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"></path></svg></button>
+</dialog>
+<dialog class="proj" aria-labelledby="pt6" onclick="c.v.tapProj(event)">
+<div class="pj">
+<div class="pimg p9" role="img" aria-label="Concept model of a commercial building, with the potential hotel floors in light blue"></div>
+<div class="ptx" tabindex="0">
+<h2 id="pt6">Hadar Complex</h2>
+<p class="psub">Tiberias | Commercial Real Estate &amp; Hospitality Planning</p>
+<p class="ptag">Combining existing income with future hospitality potential</p>
+<p>Hadar Complex is a commercial property located near Scottish Square in the historic center of Tiberias, a city known for its waterfront, tourism activity, and proximity to the Sea of Galilee.</p>
+<p>The property combines an existing income-producing commercial building with additional hotel-development potential.</p>
+<p>The commercial component comprises approximately 1,130 m² of space, historically leased to established tenants including Discount Bank, which occupied approximately 60% of the commercial area.</p>
+<p>The property was reported as fully occupied in the 2023 financial materials, generating approximately ₪1.1 million in annual net operating income.</p>
+<p>Beyond the income-producing building, the property included an approved planning framework for approximately 3,035 m² of additional hotel development.</p>
+<p>This combination created two possible sources of value: existing commercial rental income and longer-term potential from hospitality-related development.</p>
+<p>The historical management valuation was approximately ₪16.4 million, based on a capitalization approach using the property's operating income.</p>
+<p>Hadar Complex illustrates the group's ability to assess properties based on both their current cash-generating capacity and the additional value that could arise through alternative uses, planning and development.</p>
+<h4>Key Property Statistics</h4>
+<div class="tw"><table><tbody><tr><td>Location</td><td>Scottish Square, Tiberias</td></tr><tr><td>Property type</td><td>Commercial and hospitality</td></tr><tr><td>Existing commercial area</td><td>Approximately 1,130 m²</td></tr><tr><td>Historical occupancy</td><td>100%</td></tr><tr><td>Major tenant</td><td>Discount Bank</td></tr><tr><td>Approximate area occupied by Discount Bank</td><td>60%</td></tr><tr><td>Historical NOI, 2021</td><td>₪1.2M</td></tr><tr><td>Historical NOI, 2023</td><td>₪1.1M</td></tr><tr><td>Approved hotel addition</td><td>Approximately 3,035 m²</td></tr><tr><td>Historical management valuation</td><td>₪16.4M</td></tr><tr><td>Historical valuation method</td><td>Income capitalization</td></tr><tr><td>Historical ownership status</td><td>Sold within DV Ivory, January 2026</td></tr></tbody></table></div>
+<p class="sig"><strong>Investment significance:</strong> Combining established commercial income with additional hospitality-related planning potential in a tourism-oriented regional market.</p>
+<p class="pnote">The approved hotel addition should not be interpreted as completed construction. Historical income and management valuation figures are not fund-level investment returns.</p>
+</div>
+</div>
+<button type="button" class="round px" aria-label="Close project details" onclick="c.v.closeProj(event)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"></path></svg></button>
+</dialog>
+<dialog class="proj" aria-labelledby="pt7" onclick="c.v.tapProj(event)">
+<div class="pj">
+<div class="pimg p10" role="img" aria-label="Concept model of a resort with villas, in grey because it did not proceed"></div>
+<div class="ptx" tabindex="0">
+<h2 id="pt7">Paradise Park</h2>
+<p class="psub">Westmoreland, Jamaica | International Resort &amp; Residential Development Concept</p>
+<p class="ptag">An ambitious international destination combining hospitality, housing and sustainability</p>
+<p>Paradise Park was a large-scale international real estate development initiative explored by Ilan Rosenthal's group in southwestern Jamaica.</p>
+<p>Located near Bluefields Bay in Westmoreland, the proposed development encompassed approximately 6,265 dunams of land, combining coastal scenery, natural waterways, wetlands, mangrove areas and access to the Caribbean coastline.</p>
+<p>The planning concept envisioned a comprehensive residential, hospitality and leisure destination, bringing together hotels, resort facilities, luxury villas, residential communities, recreation, wellness, cultural attractions and sustainable infrastructure.</p>
+<p>The proposed development was intended to take advantage of both Jamaica's international tourism market and demand for residential housing.</p>
+<p>Historical materials described a program of approximately 3,520 residential and hospitality units, with a combination of luxury and affordable housing components.</p>
+<p>A central feature of the concept was environmental integration. The development plan aimed to preserve and incorporate the property's natural setting, including approximately 2,240 dunams of wetlands and mangroves, into a broader sustainable destination.</p>
+<p>The materials also referred to a 60 MW solar-energy installation associated with the site and a potential affordable housing component linked to Jamaica's National Housing Trust.</p>
+<p>The historical economic assessment estimated a combined value of approximately US$195.7 million across four principal components: affordable housing, luxury villas, hotel operations and resort facilities.</p>
+<p><strong>The project ultimately did not proceed.</strong> It should therefore be understood as an international development initiative and example of large-scale project evaluation, not as a completed investment or realized development success.</p>
+<p>Paradise Park demonstrates the breadth of the development opportunities Ilan Rosenthal has explored, including cross-border land planning, hospitality, sustainability and complex mixed-use concepts.</p>
+<h4>Key Property Statistics</h4>
+<div class="tw"><table><tbody><tr><td>Location</td><td>Bluefields Bay, Westmoreland, Jamaica</td></tr><tr><td>Project type</td><td>Resort, residential and hospitality development</td></tr><tr><td>Proposed land area</td><td>Approximately 6,265 dunams</td></tr><tr><td>Proposed residential and hospitality units</td><td>Approximately 3,520</td></tr><tr><td>Wetlands and mangroves</td><td>Approximately 2,240 dunams</td></tr><tr><td>Solar energy installation referenced</td><td>60 MW</td></tr><tr><td>Approximate distance to Montego Bay airport</td><td>50 minutes, per historical materials</td></tr><tr><td>National Housing Trust allocation referenced</td><td>2,453 units</td></tr><tr><td>Historical proposed economic value</td><td>US$195.7M</td></tr><tr><td>Project outcome</td><td>Did not proceed</td></tr></tbody></table></div>
+<h4>Historical Proposed Economic Valuation</h4>
+<div class="tw"><table><thead><tr><th>Component</th><th>Value</th></tr></thead><tbody><tr><td>Affordable housing</td><td>US$82.7M</td></tr><tr><td>Luxury villas</td><td>US$64.2M</td></tr><tr><td>Hotel</td><td>US$29.8M</td></tr><tr><td>Resort</td><td>US$19.0M</td></tr><tr><td><strong>Total</strong></td><td><strong>Approximately US$195.7M</strong></td></tr></tbody></table></div>
+<p class="sig"><strong>Investment significance:</strong> Experience evaluating an international mixed-use development opportunity involving resort planning, residential demand, complex site conditions and environmental considerations.</p>
+<p class="pnote">The figures represent historical project proposals and economic forecasts, not completed assets or realized proceeds. Paradise Park falls outside the proposed new fund's Israel-only investment mandate.</p>
+</div>
+</div>
+<button type="button" class="round px" aria-label="Close project details" onclick="c.v.closeProj(event)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"></path></svg></button>
+</dialog>
 
 <dialog class="pop" id="mn" aria-label="Menu" onclick="c.tapOutside(event)">
 <div style="display: flex; align-items: center; justify-content: space-between">
@@ -216,7 +421,7 @@ wipe: [[{ clipPath: 'inset(0 -5% 100% 0)', translate: '0 45%' }, { clipPath: 'in
 soft: [[{ opacity: 0 }, { opacity: 1 }], 1100],
 rise: [[{ clipPath: 'inset(100% 0 0 0 round 18px)' }, { clipPath: 'inset(0 0 0 0 round 18px)' }], 1300],
 draw: [[{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 -2% 0 0)' }], 1100],
-sweep: [[{ clipPath: 'inset(0 100% 0 0 round 0 400px 400px 0)' }, { clipPath: 'inset(0 0 0 0 round 0 0 0 0)' }], 1500]
+sweep: [[{ clipPath: 'inset(0 0 0 100%)', translate: '60px 0' }, { clipPath: 'inset(0 0 0 0)', translate: '0 0' }], 1500]
 };
 this.runs = new Map();
 this.io = new IntersectionObserver((list) => {
@@ -260,6 +465,22 @@ if (e.target !== this.menu) return;
 const b = this.menu.getBoundingClientRect();
 if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) this.closeMenu();
 };
+openProj(i) {
+const d = document.querySelectorAll('dialog.proj')[i]; if (!d) return;
+d.showModal(); const t = d.querySelector('.ptx'); if (t) { t.scrollTop = 0; t.focus({ preventScroll: true }); }
+}
+closeProj = () => {
+const d = document.querySelector('dialog.proj[open]'); if (!d || this.closingP) return;
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { d.close(); return; }
+this.closingP = true;
+const run = d.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(32px) scale(.98)' }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
+run.onfinish = () => { this.closingP = false; d.close(); run.cancel(); };
+};
+tapProj = (e) => {
+const d = e.currentTarget; if (e.target !== d) return;
+const b = d.getBoundingClientRect();
+if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) this.closeProj();
+};
 onScroll = () => {
 const e = this.el; if (!e) return;
 const start = e.scrollLeft < 8, end = e.scrollLeft + e.clientWidth > e.scrollWidth - 8;
@@ -273,11 +494,11 @@ const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 e.scrollBy({ left: d * n * step, behavior: calm ? 'auto' : 'smooth' });
 }
 renderVals() {
-return { setMenu: this.setMenu, openMenu: this.openMenu, closeMenu: this.closeMenu, tapOutside: this.tapOutside, setTrack: this.setTrack, onScroll: this.onScroll, prev: () => this.go(-1), next: () => this.go(1), prevOp: this.state.start ? 0.35 : 1, nextOp: this.state.end ? 0.35 : 1 };
+return { openP0: () => this.openProj(0), openP1: () => this.openProj(1), openP2: () => this.openProj(2), openP3: () => this.openProj(3), openP4: () => this.openProj(4), openP5: () => this.openProj(5), openP6: () => this.openProj(6), openP7: () => this.openProj(7), closeProj: this.closeProj, tapProj: this.tapProj, setMenu: this.setMenu, openMenu: this.openMenu, closeMenu: this.closeMenu, tapOutside: this.tapOutside, setTrack: this.setTrack, onScroll: this.onScroll, prev: () => this.go(-1), next: () => this.go(1), prevOp: this.state.start ? 0.35 : 1, nextOp: this.state.end ? 0.35 : 1 };
 }
 }
 
-const c = new Component(); c.setTrack(trk); c.setMenu(mn); trk.addEventListener('scroll', c.onScroll, { passive: true }); c.componentDidMount();
+const c = new Component(); c.setTrack(trk); c.setMenu(mn); c.v = c.renderVals(); trk.addEventListener('scroll', c.onScroll, { passive: true }); c.componentDidMount();
 </script>
 </body>
 </html>
