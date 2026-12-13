@@ -95,15 +95,20 @@ footer p{margin:0}footer p+p{margin-top:6px}
   if (!v('name') || !/^\S+@\S+\.\S+$/.test(v('email'))) { msg.className = 'msg err'; msg.textContent = 'Please add your name and a valid email address.'; (v('name') ? f.elements.email : f.elements.name).focus(); return; }
   if (v('_honey')) return;
   btn.disabled = true; msg.textContent = 'Sending…';
+  const slow = setTimeout(() => { msg.textContent = 'Still sending, this can take a moment…'; }, 6000);
+  const ac = new AbortController(), stop = setTimeout(() => ac.abort(), 75000);
   try {
-    const r = await fetch('https://formsubmit.co/ajax/i@dvrose.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    const r = await fetch('https://formsubmit.co/ajax/i@dvrose.com', { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ name: v('name'), email: v('email'), phone: v('phone'), message: v('message'), _subject: 'DV Rose website enquiry from ' + v('name'), _replyto: v('email'), _template: 'table', _captcha: 'false' }) });
+    clearTimeout(slow); clearTimeout(stop);
     const j = await r.json().catch(() => ({}));
     if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'failed');
     f.closest('.hold').classList.add('sent'); msg.className = 'msg ok'; msg.textContent = 'Thank you. We’ll be in touch shortly.';
   } catch (err) {
+    clearTimeout(slow); clearTimeout(stop);
     btn.disabled = false; msg.className = 'msg err';
-    msg.innerHTML = 'Sorry, that didn’t go through. Please email <a href="mailto:i@dvrose.com">i@dvrose.com</a>.';
+    const mail = 'mailto:i@dvrose.com?subject=' + encodeURIComponent('DV Rose website enquiry from ' + v('name')) + '&body=' + encodeURIComponent(v('message') + '\n\n' + v('name') + '\n' + v('email') + (v('phone') ? '\n' + v('phone') : ''));
+    msg.innerHTML = 'Sorry, that didn’t go through. <a href="' + mail + '">Send it by email instead</a>.';
   }
 };</script>
 </body>
