@@ -97,7 +97,7 @@ footer p{margin:0}footer p+p{margin-top:6px}
 <div class="f"><label for="em">Correo electrónico</label><input id="em" name="email" type="email" autocomplete="email" dir="ltr" required></div>
 <div class="f full"><label for="ph">Teléfono <span>(opcional)</span></label><input id="ph" name="phone" type="tel" autocomplete="tel" dir="ltr"></div>
 <div class="f full"><label for="ms">Mensaje <span>(opcional)</span></label><textarea id="ms" name="message" rows="4"></textarea></div>
-<div class="hp" aria-hidden="true"><label for="hn">Leave empty</label><input id="hn" name="_honey" tabindex="-1" autocomplete="off"></div>
+<div class="hp" aria-hidden="true"><label for="hn">Leave empty</label><input id="hn" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 <div class="go"><button class="btn" type="submit">Enviar mensaje</button><p class="msg" role="status" aria-live="polite"></p></div>
 </form>
 <footer class="up" style="animation-delay:2.9s">
@@ -112,18 +112,18 @@ footer p{margin:0}footer p+p{margin-top:6px}
   const v = (n) => f.elements[n].value.trim();
   msg.className = 'msg';
   if (!v('name') || !/^\S+@\S+\.\S+$/.test(v('email'))) { msg.className = 'msg err'; msg.textContent = "Por favor, indique su nombre y un correo electrónico válido."; (v('name') ? f.elements.email : f.elements.name).focus(); return; }
-  if (v('_honey')) return;
+  if (v('_gotcha')) return;
   btn.disabled = true; msg.textContent = "Enviando…";
   const mailto = () => 'mailto:i@dvrose.com?subject=' + encodeURIComponent('DV Rose website enquiry from ' + v('name')) + '&body=' + encodeURIComponent(v('message') + '\n\n' + v('name') + '\n' + v('email') + (v('phone') ? '\n' + v('phone') : ''));
   const slow = setTimeout(() => { msg.textContent = "Seguimos enviando, puede tardar un momento…"; }, 6000);
   const offer = setTimeout(() => { msg.textContent = "Seguimos enviando, puede tardar un momento…" + ' '; const a = document.createElement('a'); a.href = mailto(); a.textContent = "Enviarlo por correo electrónico"; msg.append(a); }, 15000);
   const ac = new AbortController(), stop = setTimeout(() => ac.abort(), 75000);
   try {
-    const r = await fetch('https://formsubmit.co/ajax/i@dvrose.com', { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ name: v('name'), email: v('email'), phone: v('phone'), message: v('message'), _subject: 'DV Rose website enquiry from ' + v('name') + " (Spanish site)", language: "Spanish", _replyto: v('email'), _template: 'table', _captcha: 'false' }) });
+    const r = await fetch('https://formspree.io/f/mbgyoqvj', { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ name: v('name'), email: v('email'), phone: v('phone'), message: v('message'), _subject: 'DV Rose website enquiry from ' + v('name') + " (Spanish site)", language: "Spanish" }) });
     clearTimeout(slow); clearTimeout(offer); clearTimeout(stop);
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'failed');
+    if (!r.ok || j.ok === false || j.errors) throw new Error('failed');
     f.closest('.hold').classList.add('sent'); msg.className = 'msg ok'; msg.textContent = "Gracias. Nos pondremos en contacto con usted en breve.";
   } catch (err) {
     clearTimeout(slow); clearTimeout(offer); clearTimeout(stop);
