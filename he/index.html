@@ -114,19 +114,21 @@ footer p{margin:0}footer p+p{margin-top:6px}
   if (!v('name') || !/^\S+@\S+\.\S+$/.test(v('email'))) { msg.className = 'msg err'; msg.textContent = "נא להזין שם וכתובת אימייל תקינה."; (v('name') ? f.elements.email : f.elements.name).focus(); return; }
   if (v('_honey')) return;
   btn.disabled = true; msg.textContent = "שולח…";
+  const mailto = () => 'mailto:i@dvrose.com?subject=' + encodeURIComponent('DV Rose website enquiry from ' + v('name')) + '&body=' + encodeURIComponent(v('message') + '\n\n' + v('name') + '\n' + v('email') + (v('phone') ? '\n' + v('phone') : ''));
   const slow = setTimeout(() => { msg.textContent = "עדיין שולח, זה עשוי לקחת רגע…"; }, 6000);
+  const offer = setTimeout(() => { msg.textContent = "עדיין שולח, זה עשוי לקחת רגע…" + ' '; const a = document.createElement('a'); a.href = mailto(); a.textContent = "שליחה באימייל במקום"; msg.append(a); }, 15000);
   const ac = new AbortController(), stop = setTimeout(() => ac.abort(), 75000);
   try {
     const r = await fetch('https://formsubmit.co/ajax/i@dvrose.com', { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ name: v('name'), email: v('email'), phone: v('phone'), message: v('message'), _subject: 'DV Rose website enquiry from ' + v('name') + " (Hebrew site)", language: "Hebrew", _replyto: v('email'), _template: 'table', _captcha: 'false' }) });
-    clearTimeout(slow); clearTimeout(stop);
+    clearTimeout(slow); clearTimeout(offer); clearTimeout(stop);
     const j = await r.json().catch(() => ({}));
     if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'failed');
     f.closest('.hold').classList.add('sent'); msg.className = 'msg ok'; msg.textContent = "תודה. ניצור איתך קשר בקרוב.";
   } catch (err) {
-    clearTimeout(slow); clearTimeout(stop);
+    clearTimeout(slow); clearTimeout(offer); clearTimeout(stop);
     btn.disabled = false; msg.className = 'msg err';
-    const mail = 'mailto:i@dvrose.com?subject=' + encodeURIComponent('DV Rose website enquiry from ' + v('name')) + '&body=' + encodeURIComponent(v('message') + '\n\n' + v('name') + '\n' + v('email') + (v('phone') ? '\n' + v('phone') : ''));
+    const mail = mailto();
     msg.textContent = "מצטערים, ההודעה לא נשלחה." + ' '; const a = document.createElement('a'); a.href = mail; a.textContent = "שליחה באימייל במקום"; msg.append(a);
   }
 };</script>
